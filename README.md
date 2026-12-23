@@ -6,9 +6,11 @@ Run: `./run.sh` (port 8784, this machine only; `NO_OPEN=1` starts it without a b
 
 Done when Kramer can start a colony, drop objects and substances on it, change heat and weather, watch the ants react at any speed, and come back later to find the colony has aged from its start time.
 
+Play it online: https://kramermusician.github.io/lens101/gallery/ant-colony/ (each browser keeps its own colony).
+
 ## How time works
 - `colony.start` is set once, when a colony is founded, and never changes. Colony time = real time + `offset`; faster speeds and skips only grow the offset. Pausing holds it.
-- The save is in this browser's localStorage (`ant-colony-v1`), written every 8 seconds and on close. Clearing site data, another browser, or another port means no colony. Past colonies are listed in `ant-colony-past`.
+- The save is in this browser's localStorage (`ant-colony-v1`), written every 8 seconds and on close. Clearing site data, another browser, or another address means a separate colony. Past colonies are listed in `ant-colony-past`.
 - On reload, or when a tab wakes up, the missed time is simulated coarsely at real speed (`catchUp` in `js/main.js`). If the colony was paused, nothing is missed.
 - Every colony begins at 10:00 on day 1, whatever the wall clock says.
 

@@ -25,9 +25,11 @@ function rbox(x, y, z, r, seg = 5) { // rounded box by pushing a dense box's poi
 }
 let canTex;
 function canLabel() {
-  if (canTex) return canTex; const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, '#c8101c'); g.addColorStop(1, '#a30914'); x.fillStyle = g; x.fillRect(0, 0, 2048, 1024);
-  for (const o of [0, 1024]) { x.save(); x.translate(o, 0); x.strokeStyle = '#f6efe2'; x.lineCap = 'butt'; x.lineWidth = 34; x.beginPath(); x.moveTo(0, 740); x.bezierCurveTo(170, 620, 340, 620, 512, 740); x.bezierCurveTo(684, 860, 854, 860, 1024, 740); x.stroke(); x.lineWidth = 8; x.beginPath(); x.moveTo(0, 800); x.bezierCurveTo(170, 680, 340, 680, 512, 800); x.bezierCurveTo(684, 920, 854, 920, 1024, 800); x.stroke(); x.fillStyle = '#f6efe2'; x.translate(500, 560); x.rotate(-.09); x.font = 'italic 700 330px "Snell Roundhand","Brush Script MT",cursive'; x.textAlign = 'center'; x.fillText('Cola', 0, 0); x.font = '600 34px "Avenir Next",sans-serif'; x.fillText('ICE COLD   355 ml', 30, 375); x.restore(); }
-  x.fillStyle = '#f6efe2'; x.fillRect(985, 240, 78, 210); x.fillStyle = '#111'; for (let i = 0; i < 26; i++) x.fillRect(990 + i * 2.7, 250, (i * 7 % 3) + .6, 180);
+  if (canTex) return canTex; const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, '#127a78'); g.addColorStop(1, '#0b5557'); x.fillStyle = g; x.fillRect(0, 0, 2048, 1024);
+  for (const o of [0, 1024]) { // an invented brand: a sun over stripes, block letters
+    x.save(); x.translate(o, 0); x.fillStyle = '#f2a03a'; x.beginPath(); x.arc(512, 400, 215, 0, 7); x.fill(); for (let i = 0; i < 5; i++) { x.fillStyle = i % 2 ? '#0e6665' : '#f4ead2'; x.fillRect(0, 700 + i * 34, 1024, 34); }
+    x.textAlign = 'center'; x.lineJoin = 'round'; x.font = '900 250px "Avenir Next","Arial Black",sans-serif'; x.lineWidth = 44; x.strokeStyle = '#0b5557'; x.strokeText('FIZZ', 512, 490); x.fillStyle = '#f4ead2'; x.fillText('FIZZ', 512, 490); x.font = '600 50px "Avenir Next",sans-serif'; x.fillText('ORDINARY COLA', 512, 650); x.font = '600 32px "Avenir Next",sans-serif'; x.fillText('355 ml', 512, 930); x.restore(); }
+  x.fillStyle = '#f4ead2'; x.fillRect(985, 240, 78, 210); x.fillStyle = '#111'; for (let i = 0; i < 26; i++) x.fillRect(990 + i * 2.7, 250, (i * 7 % 3) + .6, 180);
   canTex = new T.CanvasTexture(c); canTex.colorSpace = T.SRGBColorSpace; canTex.anisotropy = 8; canTex.wrapS = T.RepeatWrapping; return canTex;
 }
 const lathe = (pts, n = 56) => new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), n);
